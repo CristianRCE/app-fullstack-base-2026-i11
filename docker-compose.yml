@@ -3,11 +3,20 @@ version: '3'
 services:
 
     ts-compiler:
+    #nombre del servicio  
         image:                   sandrokeil/typescript
+        #imagen de Node.js y compilador de typescrypt
         volumes:
             -                    ./src/frontend/ts:/workspace 
+            # En el directorio anterior definimos donde van a estar los archivos .ts para compilar
             -                    ./src/frontend/js:/output 
+            # En el directorio anterior decimos donde vamos a poner los .js producto de la compilación.
         command:                 "tsc --project /workspace --outDir /output --watch --pretty true"
+        # El comando anterior hace lo siguiente:
+        # * tsc: invoca al compilador de tsc.
+        # * --project workspace: le dice al compilador donde buscar los archivos.
+        # * --watch: que observando cambios en el .ts, cuando los hay, compila todo de forma automática.
+        # * --pretty true: imprime líneas en colores. 
 
     mysql-server:
         image:                   mysql:5.7
@@ -16,35 +25,50 @@ services:
             MYSQL_ROOT_PASSWORD: userpass
         volumes:
             -                    ./db/dumps:/docker-entrypoint-initdb.d
+            # cuando inicia ejecuta un archivo dump que define la esctructura de la bbdd. Contiene una secuencia SQL
+            # para crear una bbdd, una tabla en esa bbdd y dentro de esa tabla crear 6 registros. 
             -                    ./db/data:/var/lib/mysql
+            # Persistencia de datos, hace que no se pierdan los datos cuando se apaga el contenedor.
         networks:
             -                    app-fullstack-net
+            # se conecta a la red interna, no es accesible por fuera de docker. NO se conecta a puertos de la PC.
 
     mysql-admin:
         image:                   phpmyadmin/phpmyadmin
+        # es un IDE para visualizar la bbdd más simple. Es el Gestor de la bbdd.
         environment: 
             PMA_HOST:            mysql-server
+            # identifica el HOST donde está la bbdd
             PMA_PORT:            3306
+            # Puerto por defecto donde escucha mysql.
             MYSQL_ROOT_PASSWORD: userpass
+            # Credencial para autenticarse en la bbdd.
         networks:
             -                    app-fullstack-net
         depends_on:
             -                    mysql-server
+            # Hace que primero se levante el servicio de mysql-server antes que el gestor.
         ports:
             -                    "8001:80"
+        # activamos el puerto para poder acceder a el. Permite acceder utilizando el navegador local.
 
     node-backend:
         image:                   abassi/nodejs-server:10.0-dev
+        # imagen de node js para usarse en el back end.
         volumes:
             -                    ./src/backend:/home/node/app/src
             -                    ./src/frontend:/home/node/app/static
+        # dos rutas donde trabajamos. Una es el Front y el otro es el Back End.
         networks:
             -                    app-fullstack-net
         depends_on:
             -                    mysql-server
+        # espera a que arranque el servicio de la bbdd primero.
         ports: 
             -                    "8000:3000"
         command:                 nodemon /home/node/app/src/index.js
+        # el comando anterior levanta el index.js. Abre el puerto 3000 y escucha peticiones.
+        # Nodemon reinicia el servicio cuando detecta un cambio en /src/backend
 
 networks:
     app-fullstack-net:
