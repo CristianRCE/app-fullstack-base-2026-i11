@@ -11,10 +11,12 @@ app.use(express.json());
 // to serve static files
 app.use(express.static('/home/node/app/static/'));
 
-//=======[ Main module code ]==================================================
 
-app.get('/devices/', function(req, res, next) {
-    devices = [
+
+//=========[ ARRAY EN MEMORIA PARA QUE PERSISTAN LOS DATOS ENTRE PETICIONES ]============//
+
+let devices = 
+[
         { 
             'id': 1, 
             'name': 'Lampara 1', 
@@ -22,6 +24,7 @@ app.get('/devices/', function(req, res, next) {
             'state': 0, 
             'type': 1, 
         },
+
         { 
             'id': 2, 
             'name': 'Ventilador 1', 
@@ -29,9 +32,21 @@ app.get('/devices/', function(req, res, next) {
             'state': 1, 
             'type': 2, 
         },
-    ]
-    res.send(JSON.stringify(devices)).status(200);
+]
+
+//=======[ Main module code ]==================================================//
+
+app.get('/devices/', function(req, res, next) 
+{
+    res.status(200).send(JSON.stringify(devices));
 });
+
+app.post('/devices/',function(req,res,next)
+{
+    var newDevice = req.body;
+    devices.push(newDevice);
+    res.status(201).send(JSON.stringify(newDevice));
+})
 
 app.listen(PORT, function(req, res) {
     console.log("NodeJS API running correctly");

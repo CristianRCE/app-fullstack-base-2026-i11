@@ -23,18 +23,42 @@
             <!-- Page Body -->
             <div class="container">
 
-                <div hidden id="divForm">
-                    <h2>Formulario para agregar un dispositivo</h2>
-                    <input type="text" id="Nombre" placeholder="José López">
+                <center>
+                <div id="divForm">
+                    <h3>Formulario para agregar un dispositivo</h2>
+                    
+                    <br>
+                    <br>
+
+                    <label for="idDevice"><h6>ID del dispositivo</h6></label>
+                    <input type="text" id="idDevice" placeholder="3-9">
+                    
+                    <label for="nameDevice"><h6>Nombre del dispositivo</h6></label>
+                    <input type="text" id="nameDevice" placeholder="ej: lámpara">
+                    
+                    <label for="descrDevice"><h6>Description</h6></label>
+                    <input type="text" id="descrDevice" placeholder="ej: living">
+                    
+                    <label for="stateDevice"><h6>Estado</h6></label>
+                    <input type="text" id="stateDevice" placeholder="1 or 2">
+
+                    <label for="typeDevice"><h6>Tipo</h6></label>
+                    <input type="text" id="typeDevice" placeholder="any number">
+                    
+                    <input type="button" id="btnGuardar" value="Guardar">
+                    <!-- 
+                    
                     <input type="password" id="psswd" value="12345656">
                     <input type="date">
                     <input type="button" id="btnGuardar" value="Guardar">
-                </div>
 
+                    -->
+                </div>
+                </center>
+                
                 <div id="divGetDevices">
 
                 </div>
-
 
 
                 <br/>
