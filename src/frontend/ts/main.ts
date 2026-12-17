@@ -35,50 +35,66 @@ class Main implements EventListenerObject
 
     }
     
-    private agregarDispositivo():void 
+    private eliminarDispositivo(idDispositivo:number):void
     {
-        // Recuperamos el elemento DOM del html que contiene cada value.
-        let idInput = document.getElementById("idDevice") as HTMLInputElement;
-        let nameInput = document.getElementById("nameDevice") as HTMLInputElement;
-        let descrInput = document.getElementById("descrDevice") as HTMLInputElement;
-        let stateInput = document.getElementById("stateDevice") as HTMLInputElement;
-        let typeInput = document.getElementById("typeDevice") as HTMLInputElement;
+        const id = idDispositivo;
 
-        // Armamos un objeto que contenga los values de cada elemento del DOM.
-        let newDevice = 
+        let http_delete:XMLHttpRequest = new XMLHttpRequest();
+
+        http_delete.onreadystatechange = ()=>
         {
-            id: Number(idInput.value),
-            name: nameInput.value,
-            description: descrInput.value,
-            state: Number(stateInput.value),
-            type:Number(typeInput.value) 
-        }        
-
-        // Imprimimos lo cargado en el formulario.
-        console.log("Nuevo dispositivo cargado", newDevice);
-
-        // Hacemos un POST al endpoint para agregar un dispositivo nuevo.
-        let AddNewDevice:XMLHttpRequest = new XMLHttpRequest();
-        
-        AddNewDevice.onreadystatechange = ()=>
-        {
-            if(AddNewDevice.readyState == 4)
+            if(http_delete.readyState == 4)
             {
-                if(AddNewDevice.status == 200 || AddNewDevice.status == 201)
+                if(http_delete.status == 200)
                 {
-                    this.buscarDispositivos();
+                    console.log("Se eliminó correctamente el dispositivo")
                 }
             }
+        }
+
+        // realizamos la petición delete
+
+        http_delete.open("DELETE",`http://localhost:8000/devices/${id}`,true);
+
+        //http_delete.setRequestHeader("Content-Type","application/json");   no hace falta
+
+        // envío un body vacío ya que el id viaja en la URL.
+        http_delete.send(null);
+    }
+    
+    private agregarDispositivo(nameNewDispositivo:string, descrNewDispositivo:string,stateNewDispositivo:number, typeNewDispositivo:number ):void 
+    {
+        // objeto con todos los elementos del nuevo dispositivo. Enviar BODY tal cual lo requiere el back end.
+        let data_new_device = {
+            name:nameNewDispositivo,
+            description:descrNewDispositivo,
+            state:stateNewDispositivo,
+            type:typeNewDispositivo
         };
 
-        // Realizamos el POST al endpoint /devices.
-        AddNewDevice.open("POST","http://localhost:8000/devices",true);
+        let post_new_device:XMLHttpRequest = new XMLHttpRequest();
 
-        // OBLIGATORIO: le avisamos al back end que el body va en formato json.
-        AddNewDevice.setRequestHeader("Content-Type","application/json");
+        // acá se trata las respuestas del servidor. Esta función solo guarda los estados.
         
-        // Convertimos el objeto a formato json y lo enviamos.
-        AddNewDevice.send(JSON.stringify(newDevice));
+        post_new_device.onreadystatechange = ()=>
+        {
+            if(post_new_device.readyState == 4)
+            {
+                if(post_new_device.status == 200)
+                {
+                    console.log("El dispositivo se agregó exitosamente", post_new_device.response);
+                }
+            }
+        }
+
+        // abrimos la conexión y enviamos el paquete http. Primero se ejecuta esto antes que el onreadystatechange
+
+        post_new_device.open("POST",`http://localhost:8000/devices/`,true);
+
+        post_new_device.setRequestHeader("Content-Type","application/json");
+
+        post_new_device.send(JSON.stringify(data_new_device));
+
 
     }
     
@@ -112,6 +128,7 @@ class Main implements EventListenerObject
 
         post_lamp.send(JSON.stringify(data));
     }
+    
     // ===============================[HANDLER EVENT]=======================================//
 
     // Cuando ocurre un evento, ya sea change o click, se ejecuta el siguiente handler.
@@ -119,15 +136,34 @@ class Main implements EventListenerObject
     {   
         const elemento = object.target as HTMLInputElement;  //extraigo la línea html que produjo el evento.
         
+        // analizo de que id provino el evento click y llamo a un método.
         switch(elemento.id)
         {
-            case "btnConsultar":
-                console.log("Se hizo click desde el botón 1");
-                //this.buscarDispositivos();
+            case "btnAgregarPressed":
+                console.log("Se hizo click desde el botón agregar del modal");
+
+                // busco los inputs donde se cargaron los parámetros.
+                let nameNewDevice = document.getElementById("nameDevice") as HTMLInputElement;
+                let descrNewDevice = document.getElementById("descrDevice") as HTMLInputElement;
+                let stateNewDevice = document.getElementById("stateDevice") as HTMLInputElement;
+                let typeNewDevice = document.getElementById("typeDevice") as HTMLInputElement;
+
+                let name = String(nameNewDevice.value);
+                let description = String(descrNewDevice.value);
+                let state = Number(stateNewDevice.value);
+                let type = Number(typeNewDevice.value);
+
+                this.agregarDispositivo(name,description,state,type);
                 break;
-            case "btnEliminar":
-                console.log("Se hizo click en el botón 2");
-                //this.agregarDispositivo();
+            case "btnEliminarPressed":
+                console.log("Se hizo click en el botón eliminar del modal");
+                
+                // busco el input donde se escribió el id:
+                let id_input = document.getElementById("idDeviceDel") as HTMLInputElement;
+
+                // leo el valor cargado y se lo paso al método.
+                let id_delete = Number(id_input.value);
+                this.eliminarDispositivo(id_delete);
                 break;
             case "sw_lampara_1":
                 console.log("se hizo click en el switch de la lámpara 1",elemento.checked);
@@ -157,22 +193,24 @@ window.addEventListener("load",()=>
     let miClase: Main = new Main();
 
     // Recuperamos los elementos del dashboard por su id.
-    let btnConsultar:HTMLInputElement = document.getElementById("btnConsultar") as HTMLInputElement;
-    let btnEliminar:HTMLInputElement = document.getElementById("btnEliminar") as HTMLInputElement;
+    let btnAgregar:HTMLInputElement = document.getElementById("btnAgregarPressed") as HTMLInputElement;
+    let btnEliminar:HTMLInputElement = document.getElementById("btnEliminarPressed") as HTMLInputElement;
     let swLampara1:HTMLInputElement = document.getElementById("sw_lampara_1") as HTMLInputElement;
     let swLampara2:HTMLInputElement = document.getElementById("sw_lampara_2") as HTMLInputElement;
     let rgVentilador:HTMLInputElement = document.getElementById("range_ventilador") as HTMLInputElement ;
-    let modalAgregarDev:HTMLElement = document.getElementById("modalAgregar") as HTMLElement;
-    let modalEliminarDev:HTMLElement = document.getElementById("modalEliminar") as HTMLElement;
-
+    
     // Agregamos un listener para los eventos click (botones) y change(para sw y selectores).
-    btnConsultar.addEventListener("click",miClase)  // Si ocurre el evento click, ejecuta el handler miClase.
+    btnAgregar.addEventListener("click",miClase)  // Si ocurre el evento click, ejecuta el handler miClase.
     btnEliminar.addEventListener("click",miClase)
     swLampara1.addEventListener("change",miClase)
     swLampara2.addEventListener("change",miClase)
     rgVentilador.addEventListener("change",miClase)
     
-    // inicializamos el modal.
+    // modales 
+    let modalAgregarDev:HTMLElement = document.getElementById("modalAgregar") as HTMLElement;
+    let modalEliminarDev:HTMLElement = document.getElementById("modalEliminar") as HTMLElement;
+
+    // inicializamos los modales.
     let instanceAgregar = M.Modal.init(modalAgregarDev,null);
     let instanceEliminar = M.Modal.init(modalEliminarDev,null);
 

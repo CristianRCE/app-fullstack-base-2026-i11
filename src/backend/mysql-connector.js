@@ -7,7 +7,8 @@ var connection = mysql.createConnection({
     port     : '3306',
     user     : 'root',
     password : 'userpass',
-    database : 'smart_home'
+    database : 'smart_home',
+    charset  : 'utf8mb4'
 });
 
 //=======[ Main module code ]==================================================

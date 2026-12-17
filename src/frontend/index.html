@@ -29,7 +29,7 @@
         <nav style="background-color:#2B1966">
             <div id="navigation_bar" class="nav-wrapper">
 
-                <a href="#!" class="brand-logo left" style="margin-left:15px;">Smart Home</a>
+                <a href="#!" class="brand-logo left" style="margin-left:15px;">Dashboard</a>
 
                 <ul id="nav-mobile" class="right" style="margin-right: 15px;">
                     
@@ -74,8 +74,8 @@
             <!-- [settings]-->
             <li>
                 <a href="#" class="wave-effect">
-                    <i class="material-icons">settings</i>
-                    Settings
+                    <i class="material-icons">dashboard</i>
+                    Dashboard
                 </a>
             </li>                    
             
@@ -86,6 +86,14 @@
                     Dispositivos
                 </a>
             </li>                    
+
+            <!-- [usuarios]-->
+            <li>
+                <a href="#" class="wave-effect">
+                    <i class="material-icons">people</i>
+                    Usuarios
+                </a>
+            </li>                    
         </ul>
 
         <!---------------------------------- [ MAIN ] --------------------------------------------->
@@ -93,9 +101,8 @@
             
             <!-- Page Body -->
             <div class="container">
-        
+                
                 <br/>
-                <h3>Smart Home Web Client!</h3>
                 <br/>
                 <!--------------   [BOTONES]   ------------->
                 <div class="row">
@@ -103,7 +110,7 @@
                     <!-- Contenedor Flex para los botones -->
                     <div class="col s12" style="display: flex; gap: 20px;">
                         <!---   [BOTÓN AGREGAR DISPOSITIVO]   --->
-                        <button data-target="modalAgregar" class="btn waves-effect waves-light hoverable button-view modal-trigger" name="agregar_button" id="btnConsultar">AGREGAR DISPOSITIVO</button>
+                        <button data-target="modalAgregar" class="btn waves-effect waves-light hoverable button-view modal-trigger" name="agregar_button" id="btnAgregar">AGREGAR DISPOSITIVO</button>
                         <!---   [BOTÓN ELIMINAR DISPOSITIVO]   --->
                         <button data-target="modalEliminar" class="btn waves-effect waves-light hoverable button-view modal-trigger" name="eliminar_button" id="btnEliminar">ELIMINAR DISPOSITIVO</button>
                     </div>
@@ -202,14 +209,16 @@
         <div id="modalAgregar" class="modal">
             <form id="formAgregarDispositivo">
                 <div class="modal-content">
-                    <div id="divForm" class="center-align">
+                    <div class="center-align">
                         <h4>Ingresar datos del dispositivo nuevo</h4>
                                 
                         <br>
                         <br>
                         
-                        <label for="idDevice"><h6>ID del dispositivo</h6></label>
-                        <input type="text" id="idDevice" placeholder="3-9">
+                        <!-- 
+                        <label for="idDeviceAgregar"><h6>ID del dispositivo</h6></label>
+                        <input type="text" id="idDeviceadd" placeholder="3-9">
+                        -->
                         
                         <label for="nameDevice"><h6>Nombre del dispositivo</h6></label>
                         <input type="text" id="nameDevice" placeholder="ej: lámpara">
@@ -227,7 +236,7 @@
                 </div>
             </form>
             <div class="modal-footer">
-                <a href="#!" id="btnCancelarPressed" class="modal-close waves-effect waves-green btn-flat">Cancelar</a>
+                <a href="#!" id="btnCancelarAgregar" class="modal-close waves-effect waves-green btn-flat">Cancelar</a>
                 <a href="#!" id="btnAgregarPressed" class="modal-close waves-effect waves-green btn-flat green-text">Agregar</a>
             </div>
         </div>    
@@ -242,14 +251,14 @@
                         <br>
                         <br>
                         
-                        <label for="idDevice"><h6>ID del dispositivo</h6></label>
-                        <input type="text" id="idDevice" placeholder="3-9">
+                        <label for="idDeviceEliminar"><h6>ID del dispositivo</h6></label>
+                        <input type="text" id="idDeviceDel" placeholder="3-9">
                         
                     </div>
                 </div>
             </form>
             <div class="modal-footer">
-                <a href="#!" id="btnCancelarPressed" class="modal-close waves-effect waves-green btn-flat">Cancelar</a>
+                <a href="#!" id="btnCancelarEliminar" class="modal-close waves-effect waves-green btn-flat">Cancelar</a>
                 <a href="#"id="btnEliminarPressed" class="modal-close waves-effect waves-red btn-flat red-text">Eliminar</a>
             </div>
         </div>    

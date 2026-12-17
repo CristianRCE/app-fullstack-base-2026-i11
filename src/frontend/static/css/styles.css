@@ -68,3 +68,9 @@ main .container {
 .card .card-action .switch {
     width: 100%;
 }
+
+#modalAgregar {
+    width: 60%;          
+    max-height: 88%;     
+    top: 6% !important; 
+}

@@ -7,7 +7,9 @@
 -- Server version: 5.7.26-0ubuntu0.16.04.1
 -- PHP Version: 7.0.33-0ubuntu0.16.04.4
 
-CREATE DATABASE IF NOT EXISTS smart_home;
+-- CREATE DATABASE IF NOT EXISTS smart_home;
+-- Le agregamos UTF8 para que pueda registrar los acentos.
+CREATE DATABASE IF NOT EXISTS smart_home CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE smart_home;
 
@@ -38,7 +40,7 @@ CREATE TABLE `Devices` (
   `description` varchar(128) NOT NULL,
   `state` int(11) NOT NULL,
   `type` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `Devices`
@@ -47,8 +49,7 @@ CREATE TABLE `Devices` (
 INSERT INTO `Devices` (`id`, `name`, `description`, `state`, `type`) VALUES
 (1, 'Lampara 1', 'Luz living', 1, 0),
 (2, 'Lampara 2', 'Luz cocina', 0, 0),
-(3, 'Ventilador 1', 'Velador living', 1, 1),
-(4, 'Ventilador 2', 'Persiana living', 1, 1);
+(3, 'Ventilador 1', 'Velador living', 1, 1);
 
 --
 -- Indexes for dumped tables
